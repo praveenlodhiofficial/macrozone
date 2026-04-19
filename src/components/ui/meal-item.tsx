@@ -1,25 +1,19 @@
+import { MealProps } from "@/types/meal.types";
 import { colors } from "@/styles/global";
-import { StyleSheet, Text, View } from "react-native";
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { StyleSheet, Text, View } from "react-native";
 
-type MealItemProps = {
-    title: string;
-    calories: number;
-    protein: number;
-    carbohydrates: number;
-    fat: number;
-}
 
-export default function MealItem({ title, calories, protein, carbohydrates, fat }: MealItemProps) {
+export default function MealItem({ name, calories, protein, carbs, fat }: MealProps) {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.title}>{name}</Text>
             <View style={styles.details}>
             <Text style={styles.text}>{calories} cal</Text>
             <MaterialCommunityIcons name="circle" size={5} color={colors.textSecondary} />
             <Text style={styles.text}>{protein}g Protein</Text>
             <MaterialCommunityIcons name="circle" size={5} color={colors.textSecondary} />
-            <Text style={styles.text}>{carbohydrates}g Carbs</Text>
+            <Text style={styles.text}>{carbs}g Carbs</Text>
             <MaterialCommunityIcons name="circle" size={5} color={colors.textSecondary} />
             <Text style={styles.text}>{fat}g Fat</Text>
             </View>

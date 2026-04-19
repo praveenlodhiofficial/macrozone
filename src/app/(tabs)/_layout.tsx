@@ -33,7 +33,7 @@ export default function TabsLayout() {
                     )
                 }}
             />
-            <Tabs.Screen name="meals"
+            <Tabs.Screen name="all-meals"
                 options={{
                     title: 'All Meals',
                     tabBarIcon: ({ color, size }) => (

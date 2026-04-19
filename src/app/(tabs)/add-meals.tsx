@@ -1,10 +1,13 @@
+import AddMealForm from "@/components/AddMealForm";
 import { globalStyles } from "@/styles/global";
-import { View, Text } from "react-native";
+import { Text, ScrollView } from "react-native";
 
 export default function AddMeals() {
     return (
-        <View style={globalStyles.container}>
+        <ScrollView style={globalStyles.container}>
+
             <Text style={globalStyles.title}>Add Meals</Text>
-        </View>
+            <AddMealForm />
+        </ScrollView>
     )
 }
