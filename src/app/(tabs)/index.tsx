@@ -1,7 +1,9 @@
+import { ScrollView, Text } from "react-native";
+
 import HomeHeader from "@/components/HomeHeader";
 import MacroGrid from "@/components/MacroGrid";
 import RecentMeals from "@/components/RecentMeals";
-import { ScrollView, Text } from "react-native";
+
 import { globalStyles } from "../../styles/global";
 
 export default function Index() {
@@ -14,5 +16,5 @@ export default function Index() {
       <Text style={globalStyles.sectionTitle}>Recent Meals</Text>
       <RecentMeals />
     </ScrollView>
-  )
+  );
 }

@@ -1,6 +1,8 @@
-import { colors } from "@/styles/global";
-import { Stack } from "expo-router";
 import { ToastProvider } from "react-native-toast-notifications";
+
+import { Stack } from "expo-router";
+
+import { colors } from "@/styles/global";
 
 export default function RootLayout() {
   return (
