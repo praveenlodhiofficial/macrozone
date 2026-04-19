@@ -1,56 +1,65 @@
-# Welcome to your Expo app 👋
+# MacroZone
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MacroZone is a lightweight macro tracker built with [Expo](https://expo.dev) and [React Native](https://reactnative.dev). Log meals with calories, protein, carbs, and fat; review recent entries on the home screen and browse your full history in one place. Data is stored locally on the device using AsyncStorage.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Home** — Today’s date, macro summary cards with goals, and recent meals.
+- **Add Meals** — Quick form to save a meal and its macros.
+- **All Meals** — Chronological list (newest first) with delete support.
 
-   ```bash
-   npm install
-   ```
+## Tech stack
 
-2. Start the app
+- Expo SDK ~55, Expo Router (file-based routing under `src/app`)
+- React 19, React Native, TypeScript
+- `@react-native-async-storage/async-storage` for persistence
+- ESLint and Prettier for code quality
 
-   ```bash
-   npx expo start
-   ```
+## Requirements
 
-In the output, you'll find options to open the app in a
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- [npm](https://www.npmjs.com/) (ships with Node)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+For device testing, use [Expo Go](https://expo.dev/go) or a development build; see the [Expo workflow docs](https://docs.expo.dev/workflow/overview/) for emulators and simulators.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Getting started
 
-## Get a fresh project
-
-When you're ready, run:
+Clone the repository, install dependencies, and start the dev server:
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then press `a` for Android, `i` for iOS, or `w` for web in the terminal, or scan the QR code with Expo Go.
 
-### Other setup steps
+### Useful scripts
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Command            | Description                    |
+| ------------------ | ------------------------------ |
+| `npm run start`    | Start Expo (same as `expo start`) |
+| `npm run android`  | Start with Android             |
+| `npm run ios`      | Start with iOS                 |
+| `npm run web`      | Start for web                  |
+| `npm run lint`     | Run ESLint                     |
+| `npm run lint:fix` | Run ESLint with auto-fix       |
+| `npm run format`   | Format with Prettier           |
+| `npm run format:check` | Check formatting with Prettier |
+
+## Project layout
+
+| Path | Purpose |
+| ---- | ------- |
+| `src/app/` | Routes and layouts (Expo Router) |
+| `src/components/` | UI components and screens sections |
+| `src/storage/` | AsyncStorage helpers for meals |
+| `src/types/` | Shared TypeScript types |
+| `src/styles/` | Global styles and theme tokens |
+| `assets/` | Images, icons, and splash assets |
+
+Path aliases: `@/*` maps to `src/*`; `@/assets/*` maps to `assets/*` (see `tsconfig.json`).
 
 ## Learn more
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Expo documentation](https://docs.expo.dev/)
+- [Expo Router](https://docs.expo.dev/router/introduction/)
