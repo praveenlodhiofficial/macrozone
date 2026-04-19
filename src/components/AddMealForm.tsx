@@ -1,7 +1,8 @@
-import { addMeal } from "@/storage/add-meal";
+import { addMeal } from "@/storage/meal.storage";
 import { colors } from "@/styles/global";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useToast } from "react-native-toast-notifications";
 
 export default function AddMealForm() {
     const [mealName, setMealName] = useState('');
@@ -10,9 +11,13 @@ export default function AddMealForm() {
     const [carbs, setCarbs] = useState('');
     const [fat, setFat] = useState('');
 
+    const toast = useToast();
+
     const handleAddMeal = async () => {
         console.log(mealName, calories, protein, carbs, fat);
         const meal = {
+            id: Math.random().toString(36).substring(2, 15),
+            createdAt: new Date(),
             name: mealName,
             calories: Number(calories),
             protein: Number(protein),
@@ -22,6 +27,21 @@ export default function AddMealForm() {
 
         const result = await addMeal(meal);
         console.log(result);
+
+        toast.show("Meal added successfully", {
+            type: "success",
+        });
+        
+        if (result) {
+            setMealName('');
+            setCalories('');
+            setProtein('');
+            setCarbs('');
+            setFat('');
+        }
+        else {
+            Alert.alert('Error', 'Failed to add meal', [{ text: 'OK', style: 'cancel' }]);
+        }
     }
 
     return (

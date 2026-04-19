@@ -1,23 +1,50 @@
+import { getMeals } from "@/storage/meal.storage";
+import { MealProps } from "@/types/meal.types";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import MealItem from "./ui/meal-item";
 
 export default function RecentMeals() {
+    const [meals, setMeals] = useState<MealProps[]>([]);
+
+    const loadMeals = useCallback(async () => {
+        const result = await getMeals();
+        setMeals(
+            result
+                .sort(
+                    (a, b) =>
+                        new Date(b.createdAt).getTime() -
+                        new Date(a.createdAt).getTime()
+                )
+                .slice(0, 2)
+        );
+    }, []);
+
+    useFocusEffect(
+        useCallback(() => {
+            void loadMeals();
+        }, [loadMeals])
+    );
+
     return (
-        <View style={styles.container}>
-            <MealItem name="Banana Shake" calories={100} protein={10} carbs={10} fat={10} />
-            <MealItem name="Eggs" calories={100} protein={10} carbs={10} fat={10} />
-            <MealItem name="Chicken" calories={100} protein={10} carbs={10} fat={10} />
-            <MealItem name="Salad" calories={100} protein={10} carbs={10} fat={10} />
-            <MealItem name="Salad" calories={100} protein={10} carbs={10} fat={10} />
-            <MealItem name="Salad" calories={100} protein={10} carbs={10} fat={10} />
+        <View style={styles.list}>
+            {meals.map((item) => (
+                <MealItem
+                    key={item.id}
+                    {...item}
+                    isDeleting={item.isDeleting}
+                    onMealDeleted={loadMeals}
+                />
+            ))}
         </View>
-    )
+    );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
+    list: {
+        marginTop: 20,
         gap: 10,
-    }
-})
+        width: "100%",
+    },
+});
